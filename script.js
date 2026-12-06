@@ -1,69 +1,70 @@
 // ============================================
-// ORBITING ICONS ANIMATION
+// ORBITING AI + HARDWARE ICONS
 // ============================================
 
 function initOrbitingIcons() {
     const container = document.getElementById('rotatingIcons');
     if (!container) return;
 
-    const iconPairs = [
-        { path: 'assets/python.png', label: 'Python' },
-        { path: 'assets/javascript.png', label: 'JavaScript' },
-        { path: 'assets/flask.png', label: 'Flask' },
-        { path: 'assets/html.png', label: 'HTML5' },
-        { path: 'assets/css.png', label: 'CSS3' },
-        { path: 'assets/dart.png', label: 'Dart' },
-        { path: 'assets/flutter.png', label: 'Flutter' },
-        { path: 'assets/illustrator.png', label: 'Illustrator' }
+    const svgBadge = (markup) =>
+        `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${markup}</svg>`;
+
+    const orbitNodes = [
+        { type: 'img', src: 'assets/python.png', label: 'Python' },
+        { type: 'svg', label: 'Arduino', svg: svgBadge('<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="8.5" cy="12" r="2.2"/><circle cx="15.5" cy="12" r="2.2"/><path d="M8.5 12h0M14.5 12h2M15.5 11v2"/>') },
+        { type: 'svg', label: 'ESP32 / IoT', svg: svgBadge('<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19" r="1"/><rect x="8" y="3" width="8" height="5" rx="1"/>') },
+        { type: 'svg', label: 'Computer Vision', svg: svgBadge('<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>') },
+        { type: 'img', src: 'assets/flask.png', label: 'Flask' },
+        { type: 'svg', label: 'Edge AI', svg: svgBadge('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/>') },
+        { type: 'img', src: 'assets/javascript.png', label: 'JavaScript' },
+        { type: 'svg', label: 'Docker', svg: svgBadge('<rect x="3" y="10" width="4" height="4"/><rect x="8" y="10" width="4" height="4"/><rect x="13" y="10" width="4" height="4"/><rect x="8" y="5" width="4" height="4"/><path d="M2 15h19a3 3 0 0 1-3 4H6a4 4 0 0 1-4-4Z"/>') }
     ];
 
-    const orbitItems = [];
+    const orbitItems = orbitNodes.map((node, index) => {
+        const el = document.createElement('div');
+        el.className = 'orbiting-icon';
+        el.title = node.label;
 
-    iconPairs.forEach((icon, index) => {
-        const iconEl = document.createElement('div');
-        iconEl.className = 'orbiting-icon';
+        if (node.type === 'img') {
+            const img = document.createElement('img');
+            img.src = node.src;
+            img.alt = node.label;
+            img.onerror = function () {
+                this.onerror = null;
+                this.replaceWith(document.createTextNode(node.label.slice(0, 2).toUpperCase()));
+            };
+            el.appendChild(img);
+        } else {
+            el.style.color = 'var(--accent-primary)';
+            el.innerHTML = node.svg;
+        }
 
-        const img = document.createElement('img');
-        img.src = icon.path;
-        img.alt = icon.label;
-        img.title = icon.label;
-        
-        // Added fallback for icons that might be missing locally
-        img.onerror = function() { 
-            this.src = `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${icon.label.toLowerCase()}/${icon.label.toLowerCase()}-original.svg`; 
+        container.appendChild(el);
+        return {
+            element: el,
+            baseAngle: (Math.PI * 2 * index) / orbitNodes.length
         };
-
-        iconEl.appendChild(img);
-
-        container.appendChild(iconEl);
-
-        orbitItems.push({
-            element: iconEl,
-            baseAngle: (Math.PI * 2 * index) / iconPairs.length
-        });
     });
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const xRadius = 168;
-    const yRadius = 56;
-    const zRadius = 115;
+
+    const getRadius = () => (window.innerWidth <= 768 ? 124 : 162);
 
     const renderOrbit = (elapsedSeconds) => {
-        const spin = elapsedSeconds * 0.8;
+        const radius = getRadius();
+        const spin = elapsedSeconds * 0.45;
 
         orbitItems.forEach((item) => {
             const angle = item.baseAngle + spin;
-            const x = Math.cos(angle) * xRadius;
-            const y = Math.sin(angle) * yRadius;
-            const z = Math.sin(angle) * zRadius;
-            const depth = (z + zRadius) / (2 * zRadius);
-            const scale = 0.72 + depth * 0.4;
-            const opacity = 0.35 + depth * 0.65;
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+            const depth = (Math.sin(angle) + 1) / 2;
+            const scale = 0.84 + depth * 0.24;
+            const opacity = 0.6 + depth * 0.4;
 
-            item.element.style.transform = `translate3d(${x}px, ${y}px, ${z}px) scale(${scale})`;
+            item.element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
             item.element.style.opacity = opacity.toFixed(2);
-            item.element.style.zIndex = String(Math.round(depth * 1000));
-            item.element.style.filter = `brightness(${0.82 + depth * 0.22}) saturate(${0.9 + depth * 0.15})`;
+            item.element.style.zIndex = String(Math.round(depth * 10) + 1);
         });
     };
 
@@ -73,354 +74,563 @@ function initOrbitingIcons() {
     }
 
     const start = performance.now();
-
     const animate = (now) => {
         renderOrbit((now - start) / 1000);
         requestAnimationFrame(animate);
     };
-
     requestAnimationFrame(animate);
 }
 
 // ============================================
-// PROJECT DATA WITH CATEGORIES
+// AI + IOT ARCHITECTURE INTERACTIVE LAYERS
+// ============================================
+
+const aiotLayers = {
+    sensors: {
+        kicker: 'Layer 01 · Physical Interface',
+        title: 'Sensors, Circuits & Actuators',
+        desc: 'Designing and wiring digital I/O circuits, sensor modules, motor controllers, and benchtop prototypes using simulation tools and physical testbeds before firmware deployment.',
+        tags: ['Digital Electronics', 'Sensors & Actuators', 'Motor Controllers', 'Circuit Prototyping', 'Tinkercad', 'Wokwi'],
+        applied: 'Mission RAFTAAR AIoT & Electronics Practicals, Hardware Robotics Prototypes'
+    },
+    embedded: {
+        kicker: 'Layer 02 · Microcontroller Control',
+        title: 'Embedded Firmware & IoT Telemetry',
+        desc: 'Writing and debugging C/C++ firmware on microcontrollers and single-board computers to read real-time sensor streams, drive actuators, and transmit telemetry over Wi-Fi or serial interfaces.',
+        tags: ['Arduino', 'ESP32 / ESP8266', 'Raspberry Pi', 'Embedded C/C++', 'Arduino IDE', 'IoT Automation'],
+        applied: 'Mission RAFTAAR Arduino/ESP32 Practicals, NIELIT Ropar AIoT Hardware Systems'
+    },
+    edgeai: {
+        kicker: 'Layer 03 · Perception at the Edge',
+        title: 'Edge AI & Real-Time Computer Vision',
+        desc: 'Running vision-language and computer vision pipelines close to the sensor, using lightweight scene-change filtering and spatial ROI analysis to minimize redundant inference and extend battery runtime.',
+        tags: ['NVIDIA Jetson Orin Nano', 'Florence-2', 'OpenCV', 'MediaPipe', 'Piper TTS', 'Perceptual Hashing'],
+        applied: 'SightLine Assistive Vision System, NIELIT Smart Entry QR Scanner, ProctorPy OpenCV'
+    },
+    software: {
+        kicker: 'Layer 04 · Intelligence & Applications',
+        title: 'Applied ML Pipelines & Web Backends',
+        desc: 'Training classification, clustering, and forecasting models in Python and exposing them through secure Flask/FastAPI services, real-time dashboards, and containerized deployments.',
+        tags: ['Python', 'TensorFlow / Keras', 'PyTorch', 'Scikit-learn', 'XGBoost', 'Flask', 'FastAPI', 'MongoDB', 'Docker'],
+        applied: 'Digital Gram Samadhan Portal, Multi-Crop Disease Platform, HybridStack-MLP Research'
+    }
+};
+
+function initAIoTArchitecture() {
+    const nodes = document.querySelectorAll('.arch-node');
+    const panel = document.getElementById('archDetailPanel');
+    if (!nodes.length || !panel) return;
+
+    const kickerEl = panel.querySelector('.arch-detail-kicker');
+    const titleEl = document.getElementById('archDetailTitle');
+    const descEl = document.getElementById('archDetailDesc');
+    const tagsEl = document.getElementById('archDetailTags');
+    const appliedEl = document.getElementById('archDetailProjects');
+
+    const selectLayer = (key) => {
+        const layer = aiotLayers[key];
+        if (!layer) return;
+
+        nodes.forEach((btn) => {
+            const isMatch = btn.dataset.layer === key;
+            btn.classList.toggle('active', isMatch);
+            btn.setAttribute('aria-selected', String(isMatch));
+        });
+
+        kickerEl.textContent = layer.kicker;
+        titleEl.textContent = layer.title;
+        descEl.textContent = layer.desc;
+        tagsEl.innerHTML = layer.tags.map((tag) => `<span>${tag}</span>`).join('');
+        appliedEl.textContent = layer.applied;
+    };
+
+    nodes.forEach((btn) => {
+        btn.addEventListener('click', () => selectLayer(btn.dataset.layer));
+    });
+}
+
+// ============================================
+// PROJECTS DATA & MULTI-DOMAIN FILTERING
 // ============================================
 
 const projects = [
     {
-        id: 1,
-        title: "Digital Gram Samadhan Portal",
-        subtitle: "Multilingual Rural Grievance Platform",
-        category: "web-dev",
-        tech: ["Python", "Flask", "MongoDB", "Sarvam AI", "Twilio", "Docker"],
-        description: "A comprehensive digital platform designed for rural communities to register and track grievances with multilingual support and voice-to-text functionality.",
+        id: 'sightline',
+        spotlightOnly: true,
+        title: 'SightLine – AI-Powered Assistive Vision System',
+        subtitle: 'Edge Vision-Language & Audio Hazard Alert System',
+        domainLabel: 'Edge AI · Computer Vision',
+        categories: ['aiot-edge', 'computer-vision', 'ml-ai'],
+        tech: ['Python', 'Florence-2', 'OpenCV', 'Piper TTS', 'NVIDIA Jetson Orin Nano'],
+        description: 'AI-powered assistive vision system for visually impaired individuals combining vision-language scene understanding with audio hazard alerts.',
         features: [
-            "Multilingual interface for rural accessibility",
-            "Voice-to-text complaint registration",
-            "Role-based access control",
-            "Real-time grievance tracking",
-            "Mobile-responsive design"
+            'Perceptual hashing, color histograms & spatial ROI filtering',
+            '84.2% redundant inference suppression',
+            '100% hazard recall on tested events',
+            '~53% estimated battery runtime gain on Jetson Orin Nano'
         ],
-        link: "https://mridulck001-dgsp.hf.space",
-        linkText: "Live Demo"
+        links: [
+            { label: 'Live Demo', url: 'https://lovnishverma-imagecaptioningai.hf.space/', primary: true }
+        ]
     },
     {
-        id: 2,
-        title: "SMS Guard",
-        subtitle: "Real-Time SMS Fraud Detection",
-        category: "ml-ai",
-        tech: ["Python", "XGBoost", "Scikit-learn", "Flutter", "Dart"],
-        description: "Production-ready Android application with 100% on-device SMS fraud detection using advanced ML ensemble. Classifies threats into 6 specific fraud categories.",
+        id: 'raftaar',
+        spotlightOnly: true,
+        title: 'Mission RAFTAAR – AIoT & Electronics',
+        subtitle: 'Technical Assistant · Govt. of Punjab & NIELIT Ropar',
+        domainLabel: 'IoT · Embedded Systems',
+        categories: ['aiot-edge'],
+        tech: ['Arduino', 'ESP32 / ESP8266', 'Embedded C/C++', 'Sensors', 'Electronics'],
+        description: 'Contributed as Technical Assistant supporting AIoT and electronics practicals, Arduino/ESP32 hardware setups, documentation, and teacher training sessions.',
         features: [
-            "92.51% accuracy across 6 fraud types",
-            "100% on-device detection (zero network calls)",
-            "Real-time push notifications",
-            "Live threat dashboard",
-            "Custom semantic feature engineering"
+            'Arduino & ESP32 digital I/O and sensor integration practicals',
+            'Electronics demonstrations & technical documentation',
+            'Organized practical manuals and project resources',
+            'Supported hands-on teacher training sessions'
         ],
-        link: "https://github.com/mridulck001/SMS-Guard",
-        linkText: "View Code"
+        links: [
+            { label: 'Official Website', url: 'https://www.missionraftaar.org/', primary: true }
+        ]
     },
     {
-        id: 3,
-        title: "Orion",
-        subtitle: "Agentic AI Voice Assistant",
-        category: "ml-ai",
-        tech: ["Python", "LAM", "Local LLMs", "STT/TTS", "API Integration"],
-        description: "Advanced voice-activated AI assistant powered by Large Action Models. Enables real-time speech recognition and system-level automation.",
+        id: 'dgsp',
+        spotlightOnly: false,
+        title: 'Digital Gram Samadhan Portal',
+        subtitle: 'Multilingual Rural E-Governance Platform',
+        domainLabel: 'Applied AI · Backend Systems',
+        categories: ['ml-ai', 'web-data'],
+        tech: ['Python', 'Flask', 'MongoDB', 'Sarvam AI', 'Socket.IO', 'JavaScript'],
+        description: 'Multimodal rural e-governance platform featuring AI-powered voice-to-text grievance registration across nine regional languages.',
         features: [
-            "Real-time speech recognition & TTS",
-            "Voice-activated automation",
-            "System-level integrations",
-            "Conversational interactions",
-            "Extensible architecture"
+            'Multilingual voice-based grievance registration (9 languages)',
+            'Strict Role-Based Access Control (RBAC)',
+            'Automated 7-day SLA escalation workflow',
+            'Socket.IO real-time dashboards & Cloudinary media storage'
         ],
-        link: "https://github.com/mridulck001/Orion",
-        linkText: "Learn More"
+        links: [
+            { label: 'Live Demo', url: 'https://mridulck001-dgsp.hf.space/', primary: true },
+            { label: 'GitHub', url: 'https://github.com/mridulck001/dgsp', primary: false }
+        ]
     },
     {
-        id: 4,
-        title: "Teacher Training Dashboard",
-        subtitle: "AI Lab Management & Analytics",
-        category: "data-science",
-        tech: ["Python", "Flask", "SQLite", "Chart.js", "Leaflet.js"],
-        description: "Comprehensive dashboard for tracking teacher training programs across 23 districts with interactive visualizations and real-time attendance analytics.",
+        id: 'smart-entry',
+        spotlightOnly: false,
+        title: 'NIELIT Smart Entry System',
+        subtitle: 'QR-Code Access Control & Visitor Management',
+        domainLabel: 'Computer Vision · Dockerized App',
+        categories: ['computer-vision', 'aiot-edge', 'web-data'],
+        tech: ['Python', 'Flask', 'Computer Vision', 'QR Code', 'Docker', 'JavaScript'],
+        description: 'QR-code-based facility access control and visitor management system engineered for NIELIT Ropar with live camera verification.',
         features: [
-            "Live statistics for trained teachers and districts",
-            "Interactive Punjab map with district-level distribution",
-            "Attendance and performance tracking for 333+ teachers",
-            "Analytics charts for demographics",
-            "Searchable data table with CSV export"
+            'Live camera-based QR code verification',
+            'Real-time visitor IN/OUT tracking & role-based access',
+            'Automated day-wise CSV attendance exports',
+            'Docker and Gunicorn production deployment'
         ],
-        link: "https://aimlnielitropar.github.io/jan26/",
-        linkText: "Live Demo"
+        links: [
+            { label: 'Live Demo', url: 'https://smart-entry-production-1.onrender.com/', primary: true },
+            { label: 'GitHub', url: 'https://github.com/mridulck001/SMART-ENTRY-PRODUCTION', primary: false }
+        ]
     },
     {
-        id: 5,
-        title: "Smart Entry Production",
-        subtitle: "Face Recognition Access Control System",
-        category: "computer-vision",
-        tech: ["Python", "OpenCV", "Face Recognition", "Flask", "SQLite"],
-        description: "Web-based attendance system with advanced face recognition. Recognizes multiple faces simultaneously and marks attendance in real-time.",
+        id: 'multicrop',
+        spotlightOnly: false,
+        title: 'Multi-Crop Disease Detection & Advisory',
+        subtitle: 'Transfer Learning Agricultural Diagnostics',
+        domainLabel: 'Deep Learning · Computer Vision',
+        categories: ['ml-ai', 'computer-vision'],
+        tech: ['Python', 'TensorFlow', 'EfficientNet B0/B2/B3', 'Scikit-learn', 'Flask'],
+        description: 'AI-based crop disease detection and advisory platform covering eight regional crops with lightweight web diagnosis.',
         features: [
-            "Multi-face recognition capability",
-            "Real-time IN/OUT tracking via camera",
-            "Gate scanner terminal integration",
-            "Manual visitor logging with ID proof capture",
-            "Secure admin dashboard with auto-logout",
-            "Day-wise CSV exports"
+            'Transfer learning across EfficientNet B0, B2, and B3',
+            'Class imbalance handling via computed class weights',
+            '~80–90% accuracy across selected model/crop evaluations',
+            'Instant Flask + JS diagnostic and advisory interface'
         ],
-        link: "https://smart-entry-production-1.onrender.com/",
-        linkText: "Live Demo"
+        links: [
+            { label: 'View Code', url: 'https://github.com/mridulck001/Multidisease_classification', primary: true }
+        ]
     },
     {
-        id: 6,
-        title: "AI-Powered Proctored Examination Platform",
-        subtitle: "Server-Side Proctoring System",
-        category: "computer-vision",
-        tech: ["Python", "Flask", "OpenCV", "MediaPipe", "Socket.IO"],
-        description: "Innovative server-side AI proctoring system optimized for low-resource devices. Shifts heavy computation to backend for efficient fraud detection.",
+        id: 'smart-vision-attendance',
+        spotlightOnly: false,
+        title: 'Smart Vision Attendance System',
+        subtitle: 'Multi-Face Recognition Access Control',
+        domainLabel: 'Computer Vision · Flask',
+        categories: ['computer-vision', 'web-data'],
+        tech: ['Python', 'OpenCV', 'Face Recognition', 'Flask', 'SQLite'],
+        description: 'Camera-based attendance and gate access system supporting simultaneous multi-face recognition and visitor logging.',
         features: [
-            "94% accuracy in detecting gaze deviation",
-            "Impersonation detection system",
-            "Optimized for low-resource devices",
-            "Real-time violation alerts",
-            "Comprehensive exam analytics"
+            'Simultaneous multi-face recognition in real time',
+            'Gate scanner terminal & IN/OUT tracking',
+            'Manual visitor logging with ID proof capture',
+            'Admin dashboard with day-wise CSV exports'
         ],
-        link: "https://github.com/mridulck001/proctored-exam-platform",
-        linkText: "View Code"
+        links: [
+            { label: 'View Code', url: 'https://github.com/mridulck001/SMART-VISION-ATTENDANCE-SYSTEM', primary: true }
+        ]
     },
     {
-        id: 7,
-        title: "Multi-Crop Disease Detection",
-        subtitle: "Agricultural ML Platform with Advisory",
-        category: "ml-ai",
-        tech: ["Python", "Flask", "TensorFlow", "EfficientNet", "ML"],
-        description: "Scalable platform covering 8 regional crops with trained models achieving 80-90% accuracy. Features instant diagnoses and personalized agricultural advice.",
+        id: 'proctoring',
+        spotlightOnly: false,
+        title: 'AI-Powered Proctored Exam Platform',
+        subtitle: 'Server-Side Computer Vision Proctoring',
+        domainLabel: 'Computer Vision · Edge-Friendly',
+        categories: ['computer-vision', 'ml-ai'],
+        tech: ['Python', 'Flask', 'OpenCV', 'MediaPipe', 'Socket.IO'],
+        description: 'Server-side AI proctoring architecture optimized for low-resource client machines (4 GB RAM) by offloading CV inference to the backend.',
         features: [
-            "Supports 8 different regional crops",
-            "80-90% model accuracy",
-            "Lightweight Flask interface",
-            "Instant disease diagnosis",
-            "Personalized farming advice",
-            "Mobile-optimized design"
+            '94% accuracy in gaze deviation detection',
+            'Impersonation & blink tracking via MediaPipe/OpenCV',
+            'Thin-client Socket.IO streaming for low-spec hardware',
+            'Real-time violation alerts and exam analytics'
         ],
-        link: "https://github.com/mridulck001/multi-crop-disease-detection",
-        linkText: "View Code"
+        links: [
+            { label: 'View Code (ProctorPy)', url: 'https://github.com/mridulck001/proctorpy-opencv', primary: true }
+        ]
     },
     {
-        id: 8,
-        title: "Sales Forecasting for Retail Chain",
-        subtitle: "Predictive Analytics & Dashboard",
-        category: "data-science",
-        tech: ["Python", "SQL", "Regression", "EDA", "Flask"],
-        description: "End-to-end forecasting system with SQL data extraction, Python EDA for trend analysis, and interactive Flask dashboard for visualizing insights.",
+        id: 'sms-guard',
+        spotlightOnly: false,
+        title: 'SMS Guard',
+        subtitle: 'On-Device SMS Fraud Detection App',
+        domainLabel: 'On-Device ML · Mobile',
+        categories: ['ml-ai', 'aiot-edge'],
+        tech: ['Python', 'XGBoost', 'Scikit-learn', 'Flutter', 'Dart'],
+        description: 'Android application performing 100% on-device SMS fraud classification across six threat categories without external network calls.',
         features: [
-            "Comprehensive SQL data extraction",
-            "Advanced Python EDA for trends",
-            "Interactive sales visualization",
-            "Model performance metrics",
-            "Predictive forecasting dashboard",
-            "Business insights generation"
+            '92.51% classification accuracy across 6 fraud types',
+            '100% on-device inference (zero network dependency)',
+            'Custom semantic feature engineering pipeline',
+            'Real-time threat alerts and live dashboard'
         ],
-        link: "https://github.com/mridulck001/retail-sales-forecasting",
-        linkText: "View Code"
+        statusNote: 'On-Device Mobile Build · Local Archive'
     },
     {
-        id: 9,
-        title: "Indian House Price Prediction",
-        subtitle: "Machine Learning Price Estimation Model",
-        category: "data-science",
-        tech: ["Python", "Scikit-learn", "Pandas", "NumPy", "Regression"],
-        description: "Comprehensive ML model for predicting Indian house prices using advanced regression techniques and feature engineering.",
+        id: 'orion',
+        spotlightOnly: false,
+        title: 'Orion — Agentic Voice Assistant',
+        subtitle: 'Local LLM & System Automation Interface',
+        domainLabel: 'Applied AI · Automation',
+        categories: ['ml-ai', 'aiot-edge'],
+        tech: ['Python', 'Local LLMs', 'LAM', 'STT / TTS', 'System APIs'],
+        description: 'Voice-activated AI assistant leveraging local language models and Large Action Model workflows for real-time speech interaction and system automation.',
         features: [
-            "Advanced feature engineering",
-            "Multiple regression models",
-            "Price prediction accuracy",
-            "Market trend analysis",
-            "Data preprocessing pipeline",
-            "Model evaluation metrics"
+            'Real-time speech-to-text & text-to-speech pipeline',
+            'Voice-triggered system-level task execution',
+            'Local LLM support for privacy-preserving commands',
+            'Modular, extensible tool-calling architecture'
         ],
-        link: "https://github.com/mridulck001/Indian_House_Price_Prediction_Machine-Learning",
-        linkText: "View Code"
+        statusNote: 'Local System Build · Private Repository'
+    },
+    {
+        id: 'face-grouping',
+        spotlightOnly: false,
+        title: 'Automatic Face Grouping',
+        subtitle: 'Unsupervised DBSCAN Face Clustering',
+        domainLabel: 'Computer Vision · Unsupervised ML',
+        categories: ['computer-vision', 'ml-ai'],
+        tech: ['Python', 'Flask', 'OpenCV', 'dlib', 'Scikit-learn', 'DBSCAN'],
+        description: 'Flask application that automatically detects, clusters, and organizes faces across photos and video frames without manual labeling.',
+        features: [
+            'Unsupervised DBSCAN face clustering (no training labels)',
+            'Multi-person group photo face extraction',
+            'Automated video frame sampling & clustering',
+            'Clean web gallery grouping by identity cluster'
+        ],
+        links: [
+            { label: 'View Code', url: 'https://github.com/nielitropar/unsupervised-face-clustering', primary: true }
+        ]
+    },
+    {
+        id: 'teacher-dashboard',
+        spotlightOnly: false,
+        title: 'Teacher Training Analytics Dashboard',
+        subtitle: 'Statewide AI Lab & Training Telemetry',
+        domainLabel: 'Data Visualization · Web',
+        categories: ['web-data'],
+        tech: ['Python', 'Flask', 'SQLite', 'Chart.js', 'Leaflet.js'],
+        description: 'Interactive analytics dashboard tracking AI training programs across 23 districts with geospatial mapping and attendance monitoring.',
+        features: [
+            'Interactive Punjab district-level Leaflet.js map',
+            'Attendance & performance tracking across cohorts',
+            'Demographic breakdown charts via Chart.js',
+            'Searchable records table with CSV export'
+        ],
+        links: [
+            { label: 'Live Demo', url: 'https://aimlnielitropar.github.io/jan26/', primary: true }
+        ]
+    },
+    {
+        id: 'sales-forecasting',
+        spotlightOnly: false,
+        title: 'Retail Sales Forecasting System',
+        subtitle: 'Predictive Analytics & Flask Dashboard',
+        domainLabel: 'Data Science · Regression',
+        categories: ['web-data', 'ml-ai'],
+        tech: ['Python', 'SQL', 'XGBoost', 'Scikit-learn', 'Plotly', 'Flask'],
+        description: 'End-to-end retail demand forecasting workflow combining SQL extraction, exploratory trend analysis, and regression models.',
+        features: [
+            'SQL data extraction & Python seasonal EDA',
+            'Linear Regression, Random Forest & XGBoost models',
+            'Interactive Flask + Plotly forecasting dashboard',
+            'Model performance comparison metrics'
+        ],
+        links: [
+            { label: 'View Code', url: 'https://github.com/mridulck001/Sales-Forecasting-for-Retail-Chain', primary: true }
+        ]
+    },
+    {
+        id: 'house-price',
+        spotlightOnly: false,
+        title: 'Indian House Price Prediction',
+        subtitle: 'Machine Learning Valuation Pipeline',
+        domainLabel: 'Data Science · ML',
+        categories: ['web-data', 'ml-ai'],
+        tech: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Flask'],
+        description: 'Machine learning regression web application estimating Indian real estate prices using engineered location and structural features.',
+        features: [
+            'Feature engineering & outlier preprocessing pipeline',
+            'Random Forest & regression model evaluation',
+            'Interactive web prediction interface',
+            'Market trend and valuation insights'
+        ],
+        links: [
+            { label: 'View Code', url: 'https://github.com/mridulck001/Indian_House_Price_Prediction_Machine-Learning', primary: true }
+        ]
     }
 ];
 
-// ============================================
-// RENDER PROJECTS WITH FILTERING
-// ============================================
-
 function renderProjects(filterCategory = 'all') {
     const container = document.getElementById('projectsContainer');
+    if (!container) return;
+
+    const filtered = projects.filter((project) => {
+        if (filterCategory === 'all') {
+            return !project.spotlightOnly;
+        }
+        return project.categories.includes(filterCategory);
+    });
+
     container.innerHTML = '';
 
-    projects.forEach((project, index) => {
-        // Filter projects
-        if (filterCategory !== 'all' && project.category !== filterCategory) {
-            return;
-        }
-
-        const card = document.createElement('div');
+    filtered.forEach((project) => {
+        const card = document.createElement('article');
         card.className = 'project-card';
-        card.setAttribute('data-category', project.category);
+
+        const footerContent = project.links && project.links.length
+            ? project.links
+                  .map(
+                      (link) =>
+                          `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="project-link ${link.primary ? '' : 'secondary'}">${link.label} →</a>`
+                  )
+                  .join('')
+            : `<span class="project-status-note">${project.statusNote || 'Engineering Build'}</span>`;
+
         card.innerHTML = `
             <div class="project-header">
-                <h3 class="project-title">${project.title}</h3>
+                <div class="project-meta-row">
+                    <span class="project-domain">${project.domainLabel}</span>
+                </div>
+                <h4 class="project-title">${project.title}</h4>
                 <p class="project-subtitle">${project.subtitle}</p>
                 <div class="tech-tags">
-                    ${project.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+                    ${project.tech.map((t) => `<span class="tech-tag">${t}</span>`).join('')}
                 </div>
             </div>
             <div class="project-body">
                 <p class="project-description">${project.description}</p>
-                <div class="project-features">
-                    <div class="features-title">Key Features:</div>
+                <div>
+                    <div class="features-title">Technical Highlights</div>
                     <ul class="feature-list">
-                        ${project.features.map(f => `<li>${f}</li>`).join('')}
+                        ${project.features.map((f) => `<li>${f}</li>`).join('')}
                     </ul>
                 </div>
             </div>
             <div class="project-footer">
-                <a href="${project.link}" target="_blank" class="project-link">
-                    ${project.linkText} →
-                </a>
+                ${footerContent}
             </div>
         `;
 
         container.appendChild(card);
-
-        // Animate cards on render
-        gsap.registerPlugin(ScrollTrigger);
-        gsap.fromTo(card,
-            {
-                opacity: 0,
-                y: 50
-            },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                delay: index * 0.1,
-                scrollTrigger: {
-                    trigger: card,
-                    start: 'top 80%',
-                }
-            }
-        );
     });
 }
 
-// ============================================
-// PROJECT FILTERING
-// ============================================
-
 function setupProjectFilters() {
     const filterBtns = document.querySelectorAll('.filter-btn');
+    if (!filterBtns.length) return;
 
-    filterBtns.forEach(btn => {
+    filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-            // Remove active class from all buttons
-            filterBtns.forEach(b => b.classList.remove('active'));
-            // Add active class to clicked button
+            filterBtns.forEach((b) => b.classList.remove('active'));
             btn.classList.add('active');
-
-            // Get filter category
-            const filter = btn.getAttribute('data-filter');
-
-            // Render filtered projects
-            renderProjects(filter);
+            renderProjects(btn.dataset.filter);
         });
     });
 }
 
 // ============================================
-// THEME TOGGLE
+// THEME TOGGLE (DARK DEFAULT, LIGHT SUPPORTED)
 // ============================================
 
 function setupThemeToggle() {
-    const toggleButton = document.getElementById('themeToggle');
-    if (!toggleButton) return;
+    const toggleBtn = document.getElementById('themeToggle');
+    if (!toggleBtn) return;
+
+    const iconEl = toggleBtn.querySelector('.theme-icon');
+    const labelEl = toggleBtn.querySelector('.theme-label');
+
+    const sunSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
+    const moonSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>';
 
     const applyTheme = (theme) => {
+        const isDark = theme === 'dark';
         document.documentElement.dataset.theme = theme;
         localStorage.setItem('theme', theme);
-        const isDark = theme === 'dark';
-        toggleButton.textContent = isDark ? 'Light Mode' : 'Dark Mode';
-        toggleButton.setAttribute('aria-pressed', String(isDark));
+        toggleBtn.setAttribute('aria-pressed', String(isDark));
+        toggleBtn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        if (iconEl) iconEl.innerHTML = isDark ? sunSvg : moonSvg;
+        if (labelEl) labelEl.textContent = isDark ? 'Light Mode' : 'Dark Mode';
     };
 
-    const initialTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-    applyTheme(initialTheme);
+    const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    applyTheme(current);
 
-    toggleButton.addEventListener('click', () => {
-        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        applyTheme(nextTheme);
+    toggleBtn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
     });
 }
 
 // ============================================
-// NAVBAR SCROLL EFFECT
+// NAVIGATION, MOBILE MENU & SCROLL SPY
 // ============================================
 
-function setupNavbar() {
-    const navbar = document.getElementById('navbar');
+function setupNavigation() {
+    const header = document.getElementById('navbar');
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    const links = document.querySelectorAll('.nav-links a[href^="#"]');
 
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+    const closeMenu = () => {
+        if (!navLinks || !navToggle) return;
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMenu();
+        });
+    }
+
+    links.forEach((link) => {
+        link.addEventListener('click', (e) => {
+            const targetId = link.getAttribute('href');
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
+                e.preventDefault();
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            closeMenu();
+        });
+    });
+
+    const sections = Array.from(links)
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+    const onScroll = () => {
+        if (header) {
+            header.classList.toggle('scrolled', window.scrollY > 36);
+        }
+
+        const scrollPos = window.scrollY + 130;
+        let currentId = sections[0] ? sections[0].id : 'home';
+        for (const sec of sections) {
+            if (sec.offsetTop <= scrollPos) {
+                currentId = sec.id;
+            }
+        }
+
+        links.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+}
+
+// ============================================
+// COPY EMAIL & TOAST NOTIFICATION
+// ============================================
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+
+    toast.textContent = message;
+    toast.classList.add('visible');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+        toast.classList.remove('visible');
+    }, 2600);
+}
+
+function setupContactActions() {
+    const copyBtn = document.getElementById('copyEmailBtn');
+    if (!copyBtn) return;
+
+    copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.dataset.email || 'mridulku225@gmail.com';
+        try {
+            await navigator.clipboard.writeText(email);
+            showToast(`Copied ${email} to clipboard`);
+        } catch {
+            showToast(`Email: ${email}`);
         }
     });
 }
 
 // ============================================
-// SMOOTH SCROLL NAVIGATION
+// SUBTLE ENTRANCE ANIMATIONS
 // ============================================
 
-function setupSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
+function initAnimations() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || typeof window.gsap === 'undefined') return;
+
+    if (typeof window.ScrollTrigger !== 'undefined') {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+    }
+
+    window.gsap.from('.hero-text > *', {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity'
     });
 }
 
 // ============================================
-// INITIALIZATION
+// INITIALIZE APPLICATION
 // ============================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize orbiting icons
     initOrbitingIcons();
-
-    // Render all projects initially
+    initAIoTArchitecture();
     renderProjects('all');
-
-    // Setup project filters
     setupProjectFilters();
-
-    // Setup theme toggle
     setupThemeToggle();
-
-    // Setup navbar effects
-    setupNavbar();
-
-    // Setup smooth scrolling
-    setupSmoothScroll();
-
-    // Navbar entrance animation
-    gsap.from('nav', {
-        y: -100,
-        opacity: 0,
-        duration: 0.6,
-        ease: 'power2.out'
-    });
+    setupNavigation();
+    setupContactActions();
+    initAnimations();
 });

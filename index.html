@@ -3,271 +3,876 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mridul Kumar - AI/ML Developer</title>
+    <meta name="google-site-verification" content="JWB0DlReJKy-pUCHdovtvsYPYwVHhQ1U_Fu3hpG9BN4">
+    <title>Mridul Kumar | AI &amp; IoT Developer · Applied AI &amp; Embedded Systems</title>
+
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Mridul Kumar | AI &amp; IoT Developer · Applied AI &amp; Embedded Systems">
+    <meta name="description" content="Engineering portfolio of Mridul Kumar — AI &amp; IoT Developer, Applied AI Engineer, and Embedded Systems Developer building intelligent systems across computer vision, Edge AI, Arduino/ESP32, and Python backends.">
+    <meta name="keywords" content="Mridul Kumar, AI and IoT Developer, Applied AI Engineer, Embedded Systems Developer, Edge AI, Computer Vision, Jetson Orin Nano, ESP32, Arduino, Raspberry Pi, Python, Flask, TensorFlow, PyTorch, Mission RAFTAAR">
+    <meta name="author" content="Mridul Kumar">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mridulck001.github.io/">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mridulck001.github.io/">
+    <meta property="og:title" content="Mridul Kumar | AI &amp; IoT Developer · Applied AI &amp; Embedded Systems">
+    <meta property="og:description" content="Building intelligent systems at the intersection of AI, software, and hardware — Edge AI, computer vision, IoT, embedded systems, and Python applications.">
+    <meta property="og:image" content="https://mridulck001.github.io/mridul_2_image.png">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://mridulck001.github.io/">
+    <meta name="twitter:title" content="Mridul Kumar | AI &amp; IoT Developer · Applied AI &amp; Embedded Systems">
+    <meta name="twitter:description" content="Building intelligent systems at the intersection of AI, software, and hardware — Edge AI, computer vision, IoT, embedded systems, and Python applications.">
+    <meta name="twitter:image" content="https://mridulck001.github.io/mridul_2_image.png">
+
     <script>
         (function () {
             const savedTheme = localStorage.getItem('theme');
-            document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
         })();
     </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 </head>
 <body>
-    <nav id="navbar">
-        <div class="logo">Mridul Kumar</div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#resume">Resume</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
-            Dark Mode
-        </button>
-    </nav>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <section id="home" class="hero">
-        <div class="hero-wrapper">
-            <div class="hero-text">
-                <div class="hero-badge">Open to Opportunities</div>
-                <div class="hello-world">
-                    <span class="code-tag">Hello_World</span><span class="slash">/</span>
+    <header class="site-header" id="navbar">
+        <nav class="nav-inner" aria-label="Primary Navigation">
+            <a href="#home" class="brand" aria-label="Mridul Kumar Home">
+                <span class="brand-mark" aria-hidden="true">MK</span>
+                <span class="brand-text">Mridul Kumar</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="true" aria-label="Switch to Light Mode">
+                    <span class="theme-icon" aria-hidden="true"></span>
+                    <span class="theme-label">Light Mode</span>
+                </button>
+                <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
+            <div class="hero-bg-grid" aria-hidden="true"></div>
+            <div class="hero-wrapper">
+                <div class="hero-text">
+                    <div class="hero-status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>AI &amp; IoT Developer · Applied AI Engineer · Embedded Systems Developer</span>
+                    </div>
+
+                    <p class="hero-name">MRIDUL KUMAR</p>
+                    <h1 class="hero-title">Building Intelligent Systems at the Intersection of AI, Software &amp; Hardware.</h1>
+                    <p class="hero-desc">
+                        Exploring AI, machine learning, computer vision, and embedded technologies to develop practical, intelligent solutions that connect software intelligence with physical hardware.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">View Projects</a>
+                        <a href="Mridul_Resume.pdf" download="Mridul_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download Resume</a>
+                        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+                    </div>
+
+                    <div class="hero-social-row">
+                        <a href="https://github.com/mridulck001" target="_blank" rel="noopener noreferrer" class="social-pill">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/mridulck001" target="_blank" rel="noopener noreferrer" class="social-pill">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="mailto:mridulku225@gmail.com" class="social-pill">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                            <span>mridulku225@gmail.com</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-domain-strip" aria-label="Core engineering domains">
+                        <div class="domain-chip">
+                            <span class="chip-kicker">Edge AI</span>
+                            <span class="chip-val">Jetson Orin Nano · Florence-2</span>
+                        </div>
+                        <div class="domain-chip">
+                            <span class="chip-kicker">Embedded IoT</span>
+                            <span class="chip-val">Arduino · ESP32 · Raspberry Pi</span>
+                        </div>
+                        <div class="domain-chip">
+                            <span class="chip-kicker">Applied ML</span>
+                            <span class="chip-val">TensorFlow · PyTorch · Flask</span>
+                        </div>
+                    </div>
                 </div>
-                <h1 class="hero-title">Building Intelligent Systems</h1>
-                <h2 class="hero-subtitle">Python Developer · AI/ML Enthusiast · Backend Builder</h2>
-                <p class="hero-desc">I build production-minded AI systems, data workflows, and full-stack tools using Python, Flask, ML models, and modern web technologies.</p>
 
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <div class="stat-number">9+</div>
-                        <div class="stat-label">Projects</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">15+</div>
-                        <div class="stat-label">Tech Stack</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">3+</div>
-                        <div class="stat-label">Years Learning</div>
-                    </div>
-                </div>
+                <div class="hero-visual">
+                    <div class="hardware-hud">
+                        <svg class="circuit-traces" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+                            <circle cx="210" cy="210" r="176" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="6 8"/>
+                            <circle cx="210" cy="210" r="144" stroke="currentColor" stroke-opacity="0.22"/>
+                            <path d="M40 90 H110 L132 112" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                            <path d="M380 100 H310 L288 122" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                            <path d="M36 320 H108 L132 296" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                            <path d="M384 328 H312 L288 304" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                            <circle cx="40" cy="90" r="4" fill="#38bdf8"/>
+                            <circle cx="380" cy="100" r="4" fill="#22d3ee"/>
+                            <circle cx="36" cy="320" r="4" fill="#818cf8"/>
+                            <circle cx="384" cy="328" r="4" fill="#38bdf8"/>
+                        </svg>
 
-                <div class="hero-cta">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="Mridul_Resume.pdf" target="_blank" class="btn btn-secondary">Download Resume</a>
+                        <div class="orbit-stage">
+                            <div class="rotating-icons-container" id="rotatingIcons" aria-hidden="true"></div>
+                            <div class="portrait-core">
+                                <img src="assets/mridul-workspace.webp" alt="Mridul Kumar working on AI and IoT systems" class="hero-portrait" width="400" height="400">
+                            </div>
+                        </div>
+
+                        <div class="hud-node hud-top-left">
+                            <span class="hud-label">VISION / EDGE</span>
+                            <span class="hud-value">OpenCV · VLM</span>
+                        </div>
+                        <div class="hud-node hud-top-right">
+                            <span class="hud-label">MCU / HARDWARE</span>
+                            <span class="hud-value">ESP32 · Arduino</span>
+                        </div>
+                        <div class="hud-node hud-bottom-left">
+                            <span class="hud-label">BACKEND / API</span>
+                            <span class="hud-value">Python · Flask</span>
+                        </div>
+                        <div class="hud-node hud-bottom-right">
+                            <span class="hud-label">RESEARCH</span>
+                            <span class="hud-value">IEEE INCOWOCO</span>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="hero-image-section">
-                <div class="orbit-scene">
-                    <div class="rotating-icons-container" id="rotatingIcons"></div>
-                    <div class="sphere-core">
-                        <img src="Mridul.JPG" alt="Mridul Kumar" class="profile-image">
+        <!-- ABOUT & EDUCATION SECTION -->
+        <section id="about" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Engineering Profile</span>
+                    <h2 class="section-title">About Me</h2>
+                </div>
+
+                <div class="about-layout">
+                    <div class="about-media-col">
+                        <div class="about-photo-frame">
+                            <img src="assets/mridul-portrait.webp" alt="Mridul Kumar portrait" class="about-image" width="600" height="900" loading="lazy">
+                        </div>
+
+                        <div class="education-card">
+                            <div class="edu-card-header">
+                                <span class="edu-badge">Education</span>
+                                <span class="edu-year">2022 – 2026</span>
+                            </div>
+                            <div class="edu-entry">
+                                <h3>B.Tech in Computer Science and Engineering</h3>
+                                <p class="edu-inst">Government College Dharamshala (HPTU)</p>
+                                <div class="edu-meta">
+                                    <span>Graduation: June 2026</span>
+                                    <span class="edu-pill">CGPA: 7.34</span>
+                                </div>
+                            </div>
+                            <div class="edu-divider"></div>
+                            <div class="edu-entry compact">
+                                <h4>12th Class — Non-Medical</h4>
+                                <p class="edu-inst">GSSS Daroh (HPBOSE) · Apr 2021 – Mar 2022</p>
+                                <span class="edu-score">GPA: 92.8%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-content">
+                        <h3>Connecting Artificial Intelligence with Real-World Hardware &amp; Systems</h3>
+                        <p>
+                            I'm a Computer Science and Engineering graduate focused on building intelligent systems that connect Artificial Intelligence with real-world applications.
+                        </p>
+                        <p>
+                            My technical journey spans AI/ML engineering, computer vision, deep learning, IoT, embedded systems, and electronics. I enjoy developing solutions that combine software intelligence with hardware capabilities—from AI-powered applications and computer vision systems to sensor-based automation and connected devices.
+                        </p>
+                        <p>
+                            I have worked on practical engineering projects involving machine learning pipelines, embedded hardware, robotics prototypes, intelligent applications, and edge AI systems. My approach is centered on experimentation, technical problem-solving, and building systems that address real-world challenges.
+                        </p>
+
+                        <div class="focus-pillars">
+                            <div class="pillar-item">
+                                <div class="pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Applied AI &amp; Edge Vision</h4>
+                                    <p>Vision-language inference optimization, multimodal voice systems, and ensemble ML models built for resource-constrained hardware.</p>
+                                </div>
+                            </div>
+                            <div class="pillar-item">
+                                <div class="pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Embedded Systems &amp; IoT</h4>
+                                    <p>Arduino, ESP32/ESP8266, and Raspberry Pi hardware prototyping, sensor-actuator integration, digital I/O, and C/C++ firmware.</p>
+                                </div>
+                            </div>
+                            <div class="pillar-item">
+                                <div class="pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Production Python Backends</h4>
+                                    <p>Flask, FastAPI, MongoDB, Socket.IO, and containerized deployments supporting real-time dashboards and access control.</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- AI + IOT TECHNICAL IDENTITY SECTION -->
+        <section id="architecture" class="section section-base">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">AI + IoT Technical Identity</span>
+                    <h2 class="section-title">Where Intelligence Meets Hardware</h2>
+                    <p class="section-subtitle">
+                        How my engineering work bridges physical electronics, embedded microcontrollers, edge computer vision, and backend intelligence. Select a layer to inspect the tools and protocols used in practice.
+                    </p>
+                </div>
+
+                <div class="aiot-architecture" id="aiotArchitecture">
+                    <div class="arch-flow" role="tablist" aria-label="AIoT engineering layers">
+                        <button class="arch-node active" type="button" role="tab" aria-selected="true" data-layer="sensors">
+                            <span class="arch-step">01</span>
+                            <span class="arch-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h4l2-5 4 10 3-7 2 2h5"/></svg>
+                            </span>
+                            <h3>Sensors &amp; Electronics</h3>
+                            <p>Physical signal capture &amp; actuation</p>
+                        </button>
+
+                        <div class="arch-connector" aria-hidden="true"><span></span></div>
+
+                        <button class="arch-node" type="button" role="tab" aria-selected="false" data-layer="embedded">
+                            <span class="arch-step">02</span>
+                            <span class="arch-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg>
+                            </span>
+                            <h3>Embedded &amp; IoT</h3>
+                            <p>Microcontrollers, firmware &amp; telemetry</p>
+                        </button>
+
+                        <div class="arch-connector" aria-hidden="true"><span></span></div>
+
+                        <button class="arch-node" type="button" role="tab" aria-selected="false" data-layer="edgeai">
+                            <span class="arch-step">03</span>
+                            <span class="arch-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </span>
+                            <h3>Edge AI &amp; Vision</h3>
+                            <p>On-device inference &amp; perception</p>
+                        </button>
+
+                        <div class="arch-connector" aria-hidden="true"><span></span></div>
+
+                        <button class="arch-node" type="button" role="tab" aria-selected="false" data-layer="software">
+                            <span class="arch-step">04</span>
+                            <span class="arch-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+                            </span>
+                            <h3>AI / ML &amp; Backends</h3>
+                            <p>Models, APIs &amp; real-time platforms</p>
+                        </button>
+                    </div>
+
+                    <div class="arch-detail-panel" id="archDetailPanel" role="tabpanel">
+                        <!-- Populated dynamically with clean initial SSR fallback -->
+                        <div class="arch-detail-main">
+                            <div class="arch-detail-kicker">Layer 01 · Physical Interface</div>
+                            <h4 id="archDetailTitle">Sensors, Circuits &amp; Actuators</h4>
+                            <p id="archDetailDesc">Designing and wiring digital I/O circuits, sensor modules, motor controllers, and benchtop prototypes using simulation tools and physical testbeds before firmware deployment.</p>
+                        </div>
+                        <div class="arch-detail-meta">
+                            <div class="arch-meta-block">
+                                <span class="meta-label">Technologies Used</span>
+                                <div class="arch-tags" id="archDetailTags">
+                                    <span>Digital Electronics</span>
+                                    <span>Sensors &amp; Actuators</span>
+                                    <span>Motor Controllers</span>
+                                    <span>Circuit Prototyping</span>
+                                    <span>Tinkercad</span>
+                                    <span>Wokwi</span>
+                                </div>
+                            </div>
+                            <div class="arch-meta-block">
+                                <span class="meta-label">Applied In</span>
+                                <p class="arch-applied" id="archDetailProjects">Mission RAFTAAR AIoT &amp; Electronics Practicals, Robotics Prototypes</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="arch-footnote">Each project combines the specific layers required for the problem—ranging from microcontroller sensor circuits to edge vision devices and cloud-backed ML platforms.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PROJECTS SECTION -->
+        <section id="projects" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Engineering Portfolio</span>
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-subtitle">
+                        Practical systems across Edge AI, Computer Vision, AIoT hardware, Applied Machine Learning, and Production Web Backends.
+                    </p>
+                </div>
+
+                <!-- FLAGSHIP SPOTLIGHT: SIGHTLINE & MISSION RAFTAAR -->
+                <div class="spotlight-stack">
+                    <!-- SightLine High Priority Flagship Card -->
+                    <article class="flagship-card">
+                        <div class="flagship-top">
+                            <div class="flagship-badges">
+                                <span class="badge badge-primary">Flagship Edge AI System</span>
+                                <span class="badge badge-subtle">NVIDIA Jetson Orin Nano</span>
+                            </div>
+                            <a href="https://lovnishverma-imagecaptioningai.hf.space/" target="_blank" rel="noopener noreferrer" class="spotlight-link">
+                                Live Demo <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+
+                        <div class="flagship-grid">
+                            <div class="flagship-info">
+                                <h3>SightLine – AI-Powered Assistive Vision System</h3>
+                                <p class="flagship-desc">
+                                    Developed an AI-powered assistive vision system for visually impaired individuals, combining vision-language models with audio-based hazard alerts and real-time scene understanding on edge hardware.
+                                </p>
+
+                                <ul class="contribution-list">
+                                    <li>Implemented multi-cue scene-change detection using perceptual hashing, color histograms, and spatial ROI analysis.</li>
+                                    <li>Optimized redundant vision-language inference to preserve edge-device compute and power.</li>
+                                    <li>Integrated Florence-2 scene understanding with low-latency Piper TTS audio feedback.</li>
+                                </ul>
+
+                                <div class="tech-tags">
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">Computer Vision</span>
+                                    <span class="tech-tag">Florence-2</span>
+                                    <span class="tech-tag">OpenCV</span>
+                                    <span class="tech-tag">Piper TTS</span>
+                                    <span class="tech-tag">NVIDIA Jetson Orin Nano</span>
+                                </div>
+                            </div>
+
+                            <div class="flagship-metrics" aria-label="Controlled benchmark results">
+                                <div class="metric-box">
+                                    <span class="metric-value">84.2%</span>
+                                    <span class="metric-label">Redundant Inference Suppression</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-value">100%</span>
+                                    <span class="metric-label">Hazard Recall on Tested Events</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-value">~53%</span>
+                                    <span class="metric-label">Est. Battery Runtime Improvement</span>
+                                </div>
+                                <p class="metric-caption">Measured via controlled benchmarking on NVIDIA Jetson Orin Nano.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Mission RAFTAAR Prominent Card -->
+                    <article class="raftaar-card" id="mission-raftaar">
+                        <div class="raftaar-header">
+                            <div class="raftaar-identity">
+                                <img src="assets/mission-raftaar/raftaar-logo.png" alt="Mission RAFTAAR Official Logo" class="raftaar-logo" width="72" height="72" loading="lazy">
+                                <div>
+                                    <div class="raftaar-eyebrow">Government of Punjab Flagship Initiative · Implemented with NIELIT Ropar</div>
+                                    <h3>Mission RAFTAAR – AIoT &amp; Electronics</h3>
+                                    <p class="raftaar-acro">Robotics and AI Framework for Teachers' Advancement and Academia Readiness</p>
+                                </div>
+                            </div>
+                            <a href="https://www.missionraftaar.org/" target="_blank" rel="noopener noreferrer" class="spotlight-link">
+                                Official Website <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+
+                        <div class="raftaar-role-bar">
+                            <span class="role-pill">Role: Technical Assistant – AIoT &amp; Electronics Projects</span>
+                            <span class="role-period">Oct – Nov 2026</span>
+                        </div>
+
+                        <div class="raftaar-body">
+                            <div class="raftaar-content">
+                                <p class="raftaar-overview">
+                                    Contributed as a Technical Assistant to Mission RAFTAAR, supporting AIoT and electronics-based project activities under a statewide digital learning initiative. Assisted with project documentation, technical resource management, Arduino and ESP32 practicals, electronics demonstrations, and teacher training activities focused on hands-on IoT and embedded systems.
+                                </p>
+
+                                <h4 class="contrib-heading">Individual Contributions</h4>
+                                <ul class="contribution-list two-col">
+                                    <li>Supported project documentation and maintained technical records.</li>
+                                    <li>Assisted with managing and developing digital electronics and IoT practical projects.</li>
+                                    <li>Worked on Arduino- and ESP32-based practical activities.</li>
+                                    <li>Supported electronics circuits, sensor integration, digital I/O, and embedded systems demonstrations.</li>
+                                    <li>Assisted in organizing technical resources, practical manuals, and project documentation.</li>
+                                    <li>Supported technical training sessions, helping teachers implement AIoT and electronics practicals.</li>
+                                    <li>Assisted with project coordination and technical activity management.</li>
+                                </ul>
+
+                                <div class="tech-tags">
+                                    <span class="tech-tag">Arduino</span>
+                                    <span class="tech-tag">ESP32 / ESP8266</span>
+                                    <span class="tech-tag">Embedded C/C++</span>
+                                    <span class="tech-tag">Sensors &amp; Digital I/O</span>
+                                    <span class="tech-tag">Electronics</span>
+                                    <span class="tech-tag">Embedded Systems</span>
+                                </div>
+                            </div>
+
+                            <div class="raftaar-gallery">
+                                <div class="gallery-label">Official Initiative Practicals · missionraftaar.org</div>
+                                <div class="gallery-grid">
+                                    <figure class="gallery-item gallery-wide">
+                                        <img src="assets/mission-raftaar/practicals-1.webp" alt="Arduino robotics prototype and Tinkercad circuit simulation during Mission RAFTAAR practicals" loading="lazy">
+                                        <figcaption>Arduino robotics chassis &amp; circuit prototyping</figcaption>
+                                    </figure>
+                                    <figure class="gallery-item">
+                                        <img src="assets/mission-raftaar/practicals-2.webp" alt="Hands-on Arduino IDE and sensor lab session under Mission RAFTAAR" loading="lazy">
+                                        <figcaption>Sensor &amp; LCD lab practical</figcaption>
+                                    </figure>
+                                    <figure class="gallery-item">
+                                        <img src="assets/mission-raftaar/practicals-3.webp" alt="Participants assembling embedded electronics kits during Mission RAFTAAR training" loading="lazy">
+                                        <figcaption>Hands-on AIoT kit assembly</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- FILTERABLE PROJECT DIRECTORY -->
+                <div class="directory-header">
+                    <h3>All Engineering &amp; Applied AI Projects</h3>
+                    <div class="project-filters" role="group" aria-label="Filter projects by domain">
+                        <button class="filter-btn active" type="button" data-filter="all">All</button>
+                        <button class="filter-btn" type="button" data-filter="aiot-edge">AIoT &amp; Edge AI</button>
+                        <button class="filter-btn" type="button" data-filter="ml-ai">AI / ML</button>
+                        <button class="filter-btn" type="button" data-filter="computer-vision">Computer Vision</button>
+                        <button class="filter-btn" type="button" data-filter="web-data">Web &amp; Data Systems</button>
+                    </div>
+                </div>
+
+                <div id="projectsContainer" class="projects-grid"></div>
+            </div>
+        </section>
+
+        <!-- TECHNICAL SKILLS SECTION -->
+        <section id="skills" class="section section-base">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Technical Capabilities</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                    <p class="section-subtitle">
+                        Organized across AI/ML engineering, embedded hardware, software development, data science, and simulation/deployment platforms.
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- A. AI & Machine Learning -->
+                    <article class="skill-category-card">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v2a3 3 0 0 1-1 2.24V17a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-2.76A3 3 0 0 1 5 12v-2a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4Z"/><path d="M9 12h.01M15 12h.01M9.5 16h5"/></svg>
+                            </div>
+                            <div>
+                                <span class="skill-cat-code">A · Intelligence</span>
+                                <h3>AI &amp; Machine Learning</h3>
+                            </div>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Machine Learning</span>
+                            <span>Deep Learning</span>
+                            <span>TensorFlow</span>
+                            <span>Keras</span>
+                            <span>Scikit-learn</span>
+                            <span>XGBoost</span>
+                            <span>NLP</span>
+                            <span>Computer Vision</span>
+                            <span>Hugging Face</span>
+                            <span>PyTorch</span>
+                        </div>
+                    </article>
+
+                    <!-- B. IoT & Embedded Systems -->
+                    <article class="skill-category-card">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></svg>
+                            </div>
+                            <div>
+                                <span class="skill-cat-code">B · Physical Computing</span>
+                                <h3>IoT &amp; Embedded Systems</h3>
+                            </div>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Arduino</span>
+                            <span>ESP32 / ESP8266</span>
+                            <span>Raspberry Pi</span>
+                            <span>Embedded C/C++</span>
+                            <span>Sensors and Actuators</span>
+                            <span>Digital Electronics</span>
+                            <span>Circuit Prototyping</span>
+                            <span>Motor Controllers</span>
+                            <span>IoT Automation</span>
+                            <span>Hardware-Software Integration</span>
+                        </div>
+                    </article>
+
+                    <!-- C. Programming -->
+                    <article class="skill-category-card">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+                            </div>
+                            <div>
+                                <span class="skill-cat-code">C · Core Languages</span>
+                                <h3>Programming</h3>
+                            </div>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Python</span>
+                            <span>C</span>
+                            <span>C++</span>
+                            <span>JavaScript</span>
+                            <span>SQL</span>
+                        </div>
+                    </article>
+
+                    <!-- D. Backend & Application Development -->
+                    <article class="skill-category-card">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>
+                            </div>
+                            <div>
+                                <span class="skill-cat-code">D · Software Systems</span>
+                                <h3>Backend &amp; Application Dev</h3>
+                            </div>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Flask</span>
+                            <span>FastAPI</span>
+                            <span>Django</span>
+                            <span>React</span>
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>REST APIs</span>
+                        </div>
+                    </article>
+
+                    <!-- E. Data Science -->
+                    <article class="skill-category-card">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-7"/></svg>
+                            </div>
+                            <div>
+                                <span class="skill-cat-code">E · Analytics</span>
+                                <h3>Data Science</h3>
+                            </div>
+                        </div>
+                        <div class="skill-pills">
+                            <span>NumPy</span>
+                            <span>Pandas</span>
+                            <span>Matplotlib</span>
+                            <span>Seaborn</span>
+                            <span>Data Preprocessing</span>
+                            <span>Feature Engineering</span>
+                            <span>Model Evaluation</span>
+                            <span>Data Visualization</span>
+                        </div>
+                    </article>
+
+                    <!-- F. Tools & Platforms -->
+                    <article class="skill-category-card">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+                            </div>
+                            <div>
+                                <span class="skill-cat-code">F · Infrastructure &amp; Simulation</span>
+                                <h3>Tools &amp; Platforms</h3>
+                            </div>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Git &amp; GitHub</span>
+                            <span>Docker</span>
+                            <span>PostgreSQL</span>
+                            <span>MongoDB</span>
+                            <span>Google Colab</span>
+                            <span>Kaggle</span>
+                            <span>Render</span>
+                            <span>Tinkercad</span>
+                            <span>Wokwi</span>
+                            <span>Arduino IDE</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE & JOURNEY SECTION -->
+        <section id="experience" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Professional Journey</span>
+                    <h2 class="section-title">Experience &amp; Contributions</h2>
+                    <p class="section-subtitle">
+                        Distinguishing engineering internships, institutional AIoT project roles, campus ambassador programs, and student technical leadership.
+                    </p>
+                </div>
+
+                <div class="journey-timeline">
+                    <article class="journey-item">
+                        <div class="journey-marker" aria-hidden="true"></div>
+                        <div class="journey-card">
+                            <div class="journey-top">
+                                <span class="journey-type type-project">Project Contribution</span>
+                                <span class="journey-date">October 2026 – November 2026</span>
+                            </div>
+                            <h3>Technical Assistant – AIoT &amp; Electronics Projects</h3>
+                            <p class="journey-org">Mission RAFTAAR · Government of Punjab &amp; NIELIT Ropar</p>
+                            <ul class="journey-points">
+                                <li>Supported project documentation, technical resource organization, and practical manuals for a statewide AIoT learning initiative.</li>
+                                <li>Assisted with digital electronics and IoT practical activities using Arduino, ESP32, sensors, and digital I/O demonstrations.</li>
+                                <li>Supported technical training sessions and helped teachers understand and implement hands-on AIoT and electronics practicals.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="journey-item">
+                        <div class="journey-marker" aria-hidden="true"></div>
+                        <div class="journey-card">
+                            <div class="journey-top">
+                                <span class="journey-type type-internship">Internship · WBL Scheme</span>
+                                <span class="journey-date">February 2025 – August 2026</span>
+                            </div>
+                            <h3>AI/ML &amp; AIoT Intern</h3>
+                            <p class="journey-org">NIELIT Ropar · Ropar, Punjab</p>
+                            <ul class="journey-points">
+                                <li>Built and tested embedded hardware prototypes integrating Arduino, ESP32/ESP8266, and Raspberry Pi for sensor acquisition, wireless telemetry, and automation.</li>
+                                <li>Developed machine learning, computer vision, and applied AI systems including QR access control, unsupervised face clustering, and edge vision tooling.</li>
+                                <li>Programmed C/C++ firmware and Python/Flask backends while collaborating on data curation, preprocessing, and model evaluation workflows.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="journey-item">
+                        <div class="journey-marker" aria-hidden="true"></div>
+                        <div class="journey-card">
+                            <div class="journey-top">
+                                <span class="journey-type type-ambassador">Ambassador Program</span>
+                                <span class="journey-date">October 2025 – January 2026</span>
+                            </div>
+                            <h3>Google Student Ambassador</h3>
+                            <p class="journey-org">Google Gemini Student Program · Government College Dharamshala</p>
+                            <ul class="journey-points">
+                                <li>Delivered technical workshops and live Generative AI demonstrations on campus to drive practical adoption of Google Gemini tools.</li>
+                                <li>Prepared technical presentations and coordinated campus engagement sessions for both technical and non-technical audiences.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="journey-item">
+                        <div class="journey-marker" aria-hidden="true"></div>
+                        <div class="journey-card">
+                            <div class="journey-top">
+                                <span class="journey-type type-community">Community Leadership</span>
+                                <span class="journey-date">2026</span>
+                            </div>
+                            <h3>Campus Leader — Hack Byte-Codex</h3>
+                            <p class="journey-org">Government College Dharamshala</p>
+                            <ul class="journey-points">
+                                <li>Coordinated peer developer activities, workshops, and collaborative learning sessions across AI/ML, web systems, and open-source tooling.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESEARCH & ACHIEVEMENTS SECTION -->
+        <section id="research" class="section section-base">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Publications &amp; Credentials</span>
+                    <h2 class="section-title">Research &amp; Achievements</h2>
+                </div>
+
+                <div class="research-grid">
+                    <!-- Featured Publication -->
+                    <article class="publication-card">
+                        <div class="pub-header">
+                            <span class="pub-badge">Accepted Research Paper · 2025 IEEE INCOWOCO</span>
+                            <span class="pub-domain">Cybersecurity &amp; Applied ML</span>
+                        </div>
+                        <h3>“HybridStack-MLP: Advanced Ensemble Learning for Malicious QR Code and URL Detection”</h3>
+                        <p>
+                            Accepted at the 2025 IEEE International Conference (INCOWOCO). Explores a hybrid stacked ensemble combined with a Multi-Layer Perceptron architecture to detect malicious QR payloads and phishing URLs with strong generalization across structured threat features.
+                        </p>
+                    </article>
+
+                    <!-- Key Milestones & Credentials -->
+                    <div class="achievements-col">
+                        <article class="achievement-card">
+                            <span class="ach-tag">Research &amp; Engineering</span>
+                            <h4>AI/ML &amp; Edge Vision Research Experience</h4>
+                            <p>Conducted applied experimentation at NIELIT Ropar across multi-cue edge inference suppression (SightLine), unsupervised DBSCAN face clustering, and imbalanced crop disease classification.</p>
+                        </article>
+
+                        <article class="achievement-card">
+                            <span class="ach-tag">Ambassador Program</span>
+                            <h4>Google Student Ambassador (Gemini Program)</h4>
+                            <p>Selected campus representative (Oct 2025 – Jan 2026) leading Generative AI workshops, technical presentations, and hands-on demos at Government College Dharamshala.</p>
+                        </article>
+
+                        <article class="achievement-card">
+                            <span class="ach-tag">Verified Certification</span>
+                            <h4>Python Developer Certification (~300 Hours)</h4>
+                            <p>Completed the ~300-hour Python Developer curriculum from freeCodeCamp.org (January 2026), covering scientific computing, data analysis, and algorithmic problem-solving.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="certs-strip">
+                    <div class="certs-strip-head">
+                        <h3>Technical Training &amp; Certifications</h3>
+                        <span>Verified from Resume Records</span>
+                    </div>
+                    <div class="certs-grid">
+                        <div class="cert-item">
+                            <span class="cert-title">Full-Stack Mobile App Development (Flutter &amp; REST APIs)</span>
+                            <span class="cert-issuer">CDAC Mohali · Jun–Jul 2026</span>
+                        </div>
+                        <div class="cert-item">
+                            <span class="cert-title">Gen AI Certification</span>
+                            <span class="cert-issuer">Nasscom FSP · May 2026</span>
+                        </div>
+                        <div class="cert-item">
+                            <span class="cert-title">Fundamentals of VLSI Design (PMKVY)</span>
+                            <span class="cert-issuer">NIELIT Ropar · Apr 2026</span>
+                        </div>
+                        <div class="cert-item">
+                            <span class="cert-title">Python Developer Certification (~300 Hours)</span>
+                            <span class="cert-issuer">freeCodeCamp.org · Jan 2026</span>
+                        </div>
+                        <div class="cert-item">
+                            <span class="cert-title">Data Science Using Python</span>
+                            <span class="cert-issuer">SmartED Innovations Ltd · Sep 2025</span>
+                        </div>
+                        <div class="cert-item">
+                            <span class="cert-title">Fundamentals of Data Curation using Python</span>
+                            <span class="cert-issuer">NIELIT Ropar · Jun 2025</span>
+                        </div>
+                        <div class="cert-item">
+                            <span class="cert-title">DSA using Python</span>
+                            <span class="cert-issuer">mysirg.premium · Oct 2024</span>
+                        </div>
+                        <div class="cert-item">
+                            <span class="cert-title">Complete Python Bootcamp: Zero to Hero</span>
+                            <span class="cert-issuer">Udemy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="contact-card">
+                    <div class="contact-copy">
+                        <span class="section-kicker">Get In Touch</span>
+                        <h2>Let's Engineer Something Impactful</h2>
+                        <p>
+                            Open to Applied AI, Edge AI, IoT/Embedded Systems, and Python engineering roles, research collaborations, and hardware-software product builds.
+                        </p>
+                        <div class="contact-actions">
+                            <a href="mailto:mridulku225@gmail.com" class="btn btn-primary">Send Email</a>
+                            <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-email="mridulku225@gmail.com">Copy Email</button>
+                            <a href="Mridul_Resume.pdf" download="Mridul_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Download Resume</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-channels">
+                        <a href="mailto:mridulku225@gmail.com" class="channel-tile">
+                            <span class="channel-label">Direct Email</span>
+                            <span class="channel-value">mridulku225@gmail.com</span>
+                        </a>
+                        <a href="https://github.com/mridulck001" target="_blank" rel="noopener noreferrer" class="channel-tile">
+                            <span class="channel-label">GitHub</span>
+                            <span class="channel-value">github.com/mridulck001</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/mridulck001" target="_blank" rel="noopener noreferrer" class="channel-tile">
+                            <span class="channel-label">LinkedIn</span>
+                            <span class="channel-value">linkedin.com/in/mridulck001</span>
+                        </a>
+                        <a href="https://mridulck001.github.io/" target="_blank" rel="noopener noreferrer" class="channel-tile">
+                            <span class="channel-label">Portfolio</span>
+                            <span class="channel-value">mridulck001.github.io</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <span class="brand-mark small" aria-hidden="true">MK</span>
+                <span>&copy; 2026 Mridul Kumar · AI &amp; IoT Developer</span>
+            </div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#research">Research</a>
+                <a href="Mridul_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
             </div>
         </div>
-    </section>
-
-    <section id="about" class="container section-light about-section">
-        <div class="section-kicker">Who I Am</div>
-        <h2 class="section-title">About Me</h2>
-        <div class="about-layout">
-            <div class="about-image-wrap">
-                <img src="Mridul.JPG" alt="Mridul Kumar" class="about-image">
-            </div>
-            <div class="about-content">
-                <h3>Bridging Engineering with Intelligent Systems</h3>
-                <p>
-                    I’m a B.Tech CSE student focused on Python-powered AI/ML, backend systems, and data workflows. My work spans fraud detection, voice assistants, forecasting tools, and full-stack applications built for practical use.
-                </p>
-                <p>
-                    I like clean code, clear architecture, and systems that do real work. From training models to shipping interfaces, I enjoy building products that feel fast, useful, and intentional.
-                </p>
-                <div class="about-stats">
-                    <div class="about-stat">
-                        <span>9+</span>
-                        <p>Projects</p>
-                    </div>
-                    <div class="about-stat">
-                        <span>15+</span>
-                        <p>Tech Skills</p>
-                    </div>
-                    <div class="about-stat">
-                        <span>3+</span>
-                        <p>Years Learning</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="skills" class="container section-dark">
-        <div class="section-kicker">What I Know</div>
-        <h2 class="section-title">Technical Skills</h2>
-        <div class="skills-layout">
-            <div class="skill-card">
-                <h3>Core Programming</h3>
-                <div class="skill-bars">
-                    <div class="skill-item">
-                        <div class="skill-label-row"><span>Python & AI Frameworks</span><span>90%</span></div>
-                        <div class="skill-bar"><span style="width: 90%"></span></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-label-row"><span>Machine Learning / Deep Learning</span><span>82%</span></div>
-                        <div class="skill-bar"><span style="width: 82%"></span></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-label-row"><span>Web (React, Flask, HTML/CSS)</span><span>80%</span></div>
-                        <div class="skill-bar"><span style="width: 80%"></span></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-label-row"><span>Database (SQL / MongoDB)</span><span>78%</span></div>
-                        <div class="skill-bar"><span style="width: 78%"></span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>ML / Data Stack</h3>
-                <div class="skill-bars">
-                    <div class="skill-item">
-                        <div class="skill-label-row"><span>Data Annotation & Curation</span><span>90%</span></div>
-                        <div class="skill-bar"><span style="width: 90%"></span></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-label-row"><span>Pandas, NumPy, Scikit-learn</span><span>85%</span></div>
-                        <div class="skill-bar"><span style="width: 85%"></span></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-label-row"><span>TensorFlow / OpenCV / NLTK</span><span>78%</span></div>
-                        <div class="skill-bar"><span style="width: 78%"></span></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-label-row"><span>IoT & Arduino</span><span>70%</span></div>
-                        <div class="skill-bar"><span style="width: 70%"></span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="skill-tags-wrap">
-            <span>Python</span><span>C++</span><span>JavaScript</span><span>React.js</span><span>Flask</span><span>TensorFlow</span><span>OpenCV</span><span>Scikit-learn</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>NLTK</span><span>Firebase</span><span>MySQL</span><span>Git & GitHub</span><span>HuggingFace</span><span>VS Code</span><span>Arduino</span><span>LLM APIs</span>
-        </div>
-    </section>
-
-    <section id="services" class="container section-light">
-        <div class="section-kicker">What I Do</div>
-        <h2 class="section-title">My Services</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">AI</div>
-                <h3>ML / DL Engineering</h3>
-                <p>Training CNNs, implementing NLP pipelines, feature engineering, and building model evaluation workflows end-to-end.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">DS</div>
-                <h3>Data Curation & Annotation</h3>
-                <p>Cleaning multi-source datasets, preprocessing image pipelines, and building high-accuracy training sets for ML/DL models.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">APP</div>
-                <h3>AI-Powered Applications</h3>
-                <p>Building LLM-powered chat assistants, voice-controlled desktop apps, and smart forecasting systems with API integrations.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">WEB</div>
-                <h3>Full-Stack Development</h3>
-                <p>Scalable backends with Flask, reactive UIs with React.js, Firebase auth/Firestore, and relational database design.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="projects-section">
-        <div class="container">
-            <div class="section-kicker">What I've Built</div>
-            <h2 class="section-title">Featured Projects</h2>
-
-            <div class="project-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="ml-ai">ML/AI</button>
-                <button class="filter-btn" data-filter="web-dev">Web Dev</button>
-                <button class="filter-btn" data-filter="computer-vision">Computer Vision</button>
-                <button class="filter-btn" data-filter="data-science">Data Science</button>
-            </div>
-
-            <div id="projectsContainer" class="projects-grid"></div>
-        </div>
-    </section>
-
-    <section id="resume" class="container section-dark resume-section">
-        <div class="section-kicker">My Journey</div>
-        <h2 class="section-title">Experience & Education</h2>
-        <div class="resume-grid">
-            <div class="resume-card">
-                <h3>Experience</h3>
-                <div class="resume-item">
-                    <span class="resume-date">Feb 2025 - Present</span>
-                    <h4>AI/ML Intern, NIELIT Ropar</h4>
-                    <p>Developing and deploying machine learning models, data preprocessing pipelines, and evaluation workflows.</p>
-                </div>
-                <div class="resume-item">
-                    <span class="resume-date">2026 - Present</span>
-                    <h4>Campus Leader, Hack Byte-Codex</h4>
-                    <p>Leading a student-driven tech community and organizing workshops on emerging technologies.</p>
-                </div>
-                <div class="resume-item">
-                    <span class="resume-date">Oct 2025 - Present</span>
-                    <h4>Google Student Ambassador</h4>
-                    <p>Driving engagement campaigns and technical workshops around Gemini and Generative AI across campus.</p>
-                </div>
-            </div>
-            <div class="resume-card">
-                <h3>Education</h3>
-                <div class="resume-item">
-                    <span class="resume-date">2024 - 2026</span>
-                    <h4>B.Tech CSE, Government College Dharamshala</h4>
-                    <p>Specialization in AI/ML, with focus on neural networks, database systems, and web development.</p>
-                </div>
-                <div class="resume-item">
-                    <span class="resume-date">2022</span>
-                    <h4>12th Class, GSSS Daroh</h4>
-                    <p>Completed senior secondary education with a PCMB stream focus.</p>
-                </div>
-                <div class="resume-item">
-                    <span class="resume-date">2020</span>
-                    <h4>10th Class, GSSS Daroh</h4>
-                    <p>Built a strong foundation in mathematics, science, and computing fundamentals.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="contact-section">
-        <div class="container contact-inner">
-            <div>
-                <div class="section-kicker light">Let's Connect</div>
-                <h2 class="section-title">Let's build something great together!</h2>
-                <p class="contact-subtitle">Open for internships, collaborative ML projects, data engineering challenges, and full-stack development.</p>
-            </div>
-            <div class="contact-links">
-                <a href="mailto:mridulku225@gmail.com" class="btn btn-primary">Email Me</a>
-                <a href="https://www.linkedin.com/in/mridulck001" target="_blank" class="btn btn-secondary">LinkedIn</a>
-                <a href="https://github.com/mridulck001" target="_blank" class="btn btn-secondary">GitHub</a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Mridul Kumar. Built with passion and code ✨</p>
     </footer>
 
-    <script src="script.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
