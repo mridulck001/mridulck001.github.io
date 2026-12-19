@@ -1879,6 +1879,45 @@ html[data-theme="light"] .project-link:hover {
     line-height: 1.6;
 }
 
+.achievement-card code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82em;
+    color: var(--accent-primary);
+    background: var(--accent-soft);
+    padding: 2px 6px;
+    border-radius: 5px;
+}
+
+.ach-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.ach-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ach-link:hover {
+    background: var(--accent-primary);
+    color: #06101c;
+}
+
+html[data-theme="light"] .ach-link:hover {
+    color: #ffffff;
+}
+
 .certs-strip {
     padding: 26px;
     border-radius: 18px;

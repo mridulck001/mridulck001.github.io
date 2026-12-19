@@ -271,6 +271,26 @@ const projects = [
         ]
     },
     {
+        id: 'proctorpy',
+        spotlightOnly: false,
+        title: 'ProctorPy (proctorpy-vision-mridul)',
+        subtitle: 'Published PyPI Library for OpenCV Proctoring & Security',
+        domainLabel: 'Published PyPI Package · Open Source',
+        categories: ['computer-vision', 'ml-ai'],
+        tech: ['Python', 'OpenCV', 'NumPy', 'Haar Cascades', 'PyPI'],
+        description: 'Lightweight open-source Python library published on PyPI that wraps OpenCV into a clean ProctorVision API for gaze tracking, blink liveness detection, and privacy face blurring.',
+        features: [
+            'Installable via pip install proctorpy-vision-mridul',
+            'Gaze direction & state-machine blink liveness detection',
+            'Configurable Gaussian face blurring for privacy workflows',
+            'Context-managed ProctorVision API & robust error handling'
+        ],
+        links: [
+            { label: 'PyPI Package', url: 'https://pypi.org/project/proctorpy-vision-mridul/', primary: true },
+            { label: 'GitHub', url: 'https://github.com/mridulck001/proctorpy-opencv', primary: false }
+        ]
+    },
+    {
         id: 'proctoring',
         spotlightOnly: false,
         title: 'AI-Powered Proctored Exam Platform',
@@ -285,9 +305,7 @@ const projects = [
             'Thin-client Socket.IO streaming for low-spec hardware',
             'Real-time violation alerts and exam analytics'
         ],
-        links: [
-            { label: 'View Code (ProctorPy)', url: 'https://github.com/mridulck001/proctorpy-opencv', primary: true }
-        ]
+        statusNote: 'Server-Side CV System · Local Archive'
     },
     {
         id: 'sms-guard',

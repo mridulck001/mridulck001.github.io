@@ -144,7 +144,8 @@ Shipping **Flask**, **FastAPI**, and **Django** services with **MongoDB**, **MyS
 | **NIELIT Smart Entry System** | `Computer Vision` · Python, Flask, QR CV, Docker, Gunicorn | Camera-based QR access control and visitor management with real-time IN/OUT tracking, RBAC, and automated daily CSV exports | [Live Demo](https://smart-entry-production-1.onrender.com/) · [Code](https://github.com/mridulck001/SMART-ENTRY-PRODUCTION) |
 | **Multi-Crop Disease Platform** | `Deep Learning` · TensorFlow, EfficientNet B0/B2/B3, Scikit-learn, Flask | Transfer-learning crop disease classifier covering **8 regional crops** (~80–90% evaluation accuracy) with class-weight imbalance handling | [Code](https://github.com/mridulck001/Multidisease_classification) |
 | **Smart Vision Attendance** | `Computer Vision` · Python, OpenCV, Face Recognition, Flask, SQLite | Multi-face recognition gate scanner terminal with visitor ID logging and day-wise CSV reporting | [Code](https://github.com/mridulck001/SMART-VISION-ATTENDANCE-SYSTEM) |
-| **Proctored Exam Platform** | `Computer Vision` · Python, Flask, OpenCV, MediaPipe, Socket.IO | Server-side gaze & impersonation detection (94% gaze accuracy) engineered for thin-client 4 GB RAM machines | [Code](https://github.com/mridulck001/proctorpy-opencv) |
+| **ProctorPy (`proctorpy-vision-mridul`)** | `PyPI Library` · Python, OpenCV, NumPy, Haar Cascades | Published open-source CV package with `ProctorVision` API for gaze tracking, state-machine blink liveness detection, and privacy face blurring | [PyPI](https://pypi.org/project/proctorpy-vision-mridul/) · [Code](https://github.com/mridulck001/proctorpy-opencv) |
+| **Proctored Exam Platform** | `Computer Vision` · Python, Flask, OpenCV, MediaPipe, Socket.IO | Server-side gaze & impersonation detection (94% gaze accuracy) engineered for thin-client 4 GB RAM machines | Local Archive |
 | **Automatic Face Grouping** | `Unsupervised ML` · OpenCV, dlib, Scikit-learn, DBSCAN, Flask | Automatic photo & video face detection and identity clustering with zero manual labeling | [Code](https://github.com/nielitropar/unsupervised-face-clustering) |
 | **SMS Guard** | `On-Device ML` · Python, XGBoost, Scikit-learn, Flutter, Dart | 100% on-device Android SMS fraud classifier (**92.51%** accuracy across 6 threat classes, zero network calls) | Local Build |
 | **Orion Voice Assistant** | `Agentic AI` · Python, Local LLMs, LAM, STT/TTS | Voice-activated system automation assistant powered by local language models and action workflows | Local Build |
@@ -156,6 +157,7 @@ Shipping **Flask**, **FastAPI**, and **Django** services with **MongoDB**, **MyS
 ## 📄 Research & Credentials
 
 - **2025 IEEE INCOWOCO Conference (Accepted Paper):** *"HybridStack-MLP: Advanced Ensemble Learning for Malicious QR Code and URL Detection"*
+- **Published PyPI Package:** [`proctorpy-vision-mridul`](https://pypi.org/project/proctorpy-vision-mridul/) — Open-source OpenCV library for gaze tracking, blink liveness detection, and face blurring ([GitHub](https://github.com/mridulck001/proctorpy-opencv))
 - **Python Developer Certification (~300 Hours):** freeCodeCamp.org (January 2026)
 - **Additional Verified Training:** Full-Stack Mobile App Dev with Flutter & REST APIs (CDAC Mohali), Gen AI (Nasscom FSP), Fundamentals of VLSI Design under PMKVY (NIELIT Ropar), Data Science Using Python (SmartED), Data Curation using Python (NIELIT Ropar), DSA using Python (mysirg.premium)
 
