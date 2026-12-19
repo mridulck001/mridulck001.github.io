@@ -403,6 +403,7 @@ const projects = [
 
 function renderProjects(filterCategory = 'all') {
     const container = document.getElementById('projectsContainer');
+    const countEl = document.getElementById('projectCount');
     if (!container) return;
 
     const filtered = projects.filter((project) => {
@@ -411,6 +412,11 @@ function renderProjects(filterCategory = 'all') {
         }
         return project.categories.includes(filterCategory);
     });
+
+    if (countEl) {
+        const label = filtered.length === 1 ? 'project' : 'projects';
+        countEl.textContent = `${filtered.length} ${label}`;
+    }
 
     container.innerHTML = '';
 

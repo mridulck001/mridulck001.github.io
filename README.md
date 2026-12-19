@@ -43,8 +43,9 @@ class MridulKumar:
     @property
     def experience(self):
         return {
+            "TBIF, IIT Ropar": "IT Intern (Dec 2026 – Present)",
+            "NIELIT Ropar":    "AI & IoT Intern, WBL Scheme (Feb 2026 – Nov 2026)",
             "Mission RAFTAAR": "Technical Assistant – AIoT & Electronics Projects (Oct–Nov 2026)",
-            "NIELIT Ropar":    "AI/ML & AIoT Intern, WBL Scheme (Feb 2025 – Aug 2026)",
             "Google Gemini":   "Google Student Ambassador (Oct 2025 – Jan 2026)",
             "Research":        "Accepted Paper @ 2025 IEEE INCOWOCO (HybridStack-MLP)",
         }
@@ -82,8 +83,8 @@ Prototyping digital electronics, sensor-actuator interfaces, motor controllers, 
 ### 🧠 Applied AI & ML Engineering
 Designing classification, regression, clustering, and ensemble learning systems across **TensorFlow**, **PyTorch**, **Scikit-learn**, and **XGBoost** — backed by rigorous data curation and evaluation.
 
-### ⚙️ Backend & Application Systems
-Shipping **Flask**, **FastAPI**, and **Django** services with **MongoDB**, **PostgreSQL**, **Socket.IO**, and **Docker** for real-time dashboards, access control, and multimodal applications.
+### ⚙️ Backend, Web Portals & Systems
+Shipping **Flask**, **FastAPI**, and **Django** services with **MongoDB**, **MySQL**, **PostgreSQL**, **Socket.IO**, and **Docker** — building and maintaining institutional web portals, operational workflows, and real-time dashboards.
 
 </td>
 </tr>
@@ -121,8 +122,10 @@ Shipping **Flask**, **FastAPI**, and **Django** services with **MongoDB**, **Pos
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
 
 ### Databases, Simulation & Platforms
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
+![VectorDBs](https://img.shields.io/badge/Vector_DBs-10B981?style=for-the-badge&logo=databricks&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![Google Colab](https://img.shields.io/badge/Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
@@ -163,10 +166,10 @@ Shipping **Flask**, **FastAPI**, and **Django** services with **MongoDB**, **Pos
 ```
 Apr 2021 – Mar 2022  ── 12th Class (Non-Medical) @ GSSS Daroh (HPBOSE) · 92.8%
 Aug 2022 – Jun 2026  ── B.Tech in Computer Science & Engineering @ Govt. College Dharamshala (HPTU) · CGPA 7.34
-Feb 2025 – Aug 2026  ── AI/ML & AIoT Intern (WBL Scheme) @ NIELIT Ropar
 Oct 2025 – Jan 2026  ── Google Student Ambassador (Google Gemini Student Program)
-2026                 ── Campus Leader @ Hack Byte-Codex
+Feb 2026 – Nov 2026  ── AI & IoT Intern (WBL – Work Based Learning) @ NIELIT Ropar
 Oct 2026 – Nov 2026  ── Technical Assistant – AIoT & Electronics Projects @ Mission RAFTAAR (Govt. of Punjab & NIELIT Ropar)
+Dec 2026 – Present   ── IT Intern @ TBIF, IIT Ropar (Websites, Portals & Incubation Tech Ops)
 ```
 
 ---

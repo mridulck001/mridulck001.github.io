@@ -1351,8 +1351,26 @@ a {
     margin-bottom: 28px;
 }
 
+.directory-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 .directory-header h3 {
     font-size: 1.45rem;
+}
+
+.project-count-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
 }
 
 .project-filters {
@@ -1647,12 +1665,24 @@ a {
     box-shadow: 0 0 0 5px var(--accent-soft);
 }
 
+.journey-marker.is-current {
+    border-color: var(--accent-emerald);
+    background: var(--accent-emerald);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.18);
+}
+
 .journey-card {
     padding: 24px;
     border-radius: 16px;
     background: var(--surface);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease;
+}
+
+.journey-card.is-current {
+    border-color: rgba(16, 185, 129, 0.35);
+    box-shadow: var(--shadow-md);
 }
 
 .journey-top {
@@ -1665,11 +1695,27 @@ a {
 }
 
 .journey-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 4px 10px;
     border-radius: 999px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
     font-weight: 600;
+}
+
+.type-current {
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--accent-emerald);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-emerald);
 }
 
 .type-project {
