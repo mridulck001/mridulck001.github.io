@@ -43,11 +43,11 @@ class MridulKumar:
     @property
     def experience(self):
         return {
-            "TBIF, IIT Ropar": "IT Intern (Dec 2026 – Present)",
-            "NIELIT Ropar":    "AI & IoT Intern, WBL Scheme (Feb 2026 – Nov 2026)",
-            "Mission RAFTAAR": "Technical Assistant – AIoT & Electronics Projects (Oct–Nov 2026)",
-            "Google Gemini":   "Google Student Ambassador (Oct 2025 – Jan 2026)",
-            "Research":        "Accepted Paper @ 2025 IEEE INCOWOCO (HybridStack-MLP)",
+            "TBIF, IIT Ropar":         "IT Intern (Dec 2026 – Present)",
+            "NIELIT Ropar (RAFTAAR)":  "AI & IoT Intern – Mission RAFTAAR (Oct 2026 – Nov 2026)",
+            "NIELIT Ropar (WBL)":      "AI/ML Intern (Feb 2026 – Aug 2026)",
+            "Google Gemini":           "Google Student Ambassador (Oct 2025 – Jan 2026)",
+            "Research":                "Accepted Paper @ 2025 IEEE INCOWOCO (HybridStack-MLP)",
         }
 
     @property
@@ -139,7 +139,7 @@ Shipping **Flask**, **FastAPI**, and **Django** services with **MongoDB**, **MyS
 | Project | Domain & Stack | Highlights | Link |
 |---|---|---|---|
 | **SightLine — Assistive Vision** | `Edge AI` · Python, Florence-2, OpenCV, Piper TTS, Jetson Orin Nano | Multi-cue scene-change detection (perceptual hashing, histograms, spatial ROI); **84.2%** redundant inference suppression, **100%** hazard recall on tested events, **~53%** est. battery gain | [Live Demo](https://lovnishverma-imagecaptioningai.hf.space/) |
-| **Mission RAFTAAR — AIoT** | `IoT & Electronics` · Arduino, ESP32/ESP8266, C/C++, Sensors | Technical Assistant supporting AIoT/electronics practicals, Arduino & ESP32 circuits, technical manuals, documentation, and hands-on teacher training sessions | [Official Site](https://www.missionraftaar.org/) |
+| **Mission RAFTAAR — AIoT** | `IoT & Electronics` · Arduino, ESP32/ESP8266, C/C++, Sensors | AI & IoT Intern / Technical Assistant supporting AIoT/electronics practicals, Arduino & ESP32 circuits, technical manuals, documentation, and hands-on teacher training sessions | [Official Site](https://www.missionraftaar.org/) |
 | **Digital Gram Samadhan Portal** | `Applied AI` · Python, Flask, MongoDB, Sarvam AI, Socket.IO | Multimodal rural e-governance platform with voice-to-text grievance registration across **9 regional languages**, RBAC, and automated 7-day SLA escalation | [Live Demo](https://mridulck001-dgsp.hf.space/) · [Code](https://github.com/mridulck001/dgsp) |
 | **NIELIT Smart Entry System** | `Computer Vision` · Python, Flask, QR CV, Docker, Gunicorn | Camera-based QR access control and visitor management with real-time IN/OUT tracking, RBAC, and automated daily CSV exports | [Live Demo](https://smart-entry-production-1.onrender.com/) · [Code](https://github.com/mridulck001/SMART-ENTRY-PRODUCTION) |
 | **Multi-Crop Disease Platform** | `Deep Learning` · TensorFlow, EfficientNet B0/B2/B3, Scikit-learn, Flask | Transfer-learning crop disease classifier covering **8 regional crops** (~80–90% evaluation accuracy) with class-weight imbalance handling | [Code](https://github.com/mridulck001/Multidisease_classification) |
@@ -167,8 +167,8 @@ Shipping **Flask**, **FastAPI**, and **Django** services with **MongoDB**, **MyS
 Apr 2021 – Mar 2022  ── 12th Class (Non-Medical) @ GSSS Daroh (HPBOSE) · 92.8%
 Aug 2022 – Jun 2026  ── B.Tech in Computer Science & Engineering @ Govt. College Dharamshala (HPTU) · CGPA 7.34
 Oct 2025 – Jan 2026  ── Google Student Ambassador (Google Gemini Student Program)
-Feb 2026 – Nov 2026  ── AI & IoT Intern (WBL – Work Based Learning) @ NIELIT Ropar
-Oct 2026 – Nov 2026  ── Technical Assistant – AIoT & Electronics Projects @ Mission RAFTAAR (Govt. of Punjab & NIELIT Ropar)
+Feb 2026 – Aug 2026  ── AI/ML Intern (WBL Scheme) @ NIELIT Ropar
+Oct 2026 – Nov 2026  ── AI & IoT Intern (Mission RAFTAAR Initiative) @ NIELIT Ropar
 Dec 2026 – Present   ── IT Intern @ TBIF, IIT Ropar (Websites, Portals & Incubation Tech Ops)
 ```
 
