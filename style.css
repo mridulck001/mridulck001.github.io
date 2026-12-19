@@ -203,6 +203,13 @@ a {
     box-shadow: var(--shadow-glow);
 }
 
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .filter-btn.active,
+html[data-theme="light"] .spotlight-link:hover,
+html[data-theme="light"] .project-link:hover {
+    color: #ffffff;
+}
+
 .btn-primary:hover {
     transform: translateY(-2px);
     background: var(--accent-cyan);
@@ -1967,38 +1974,115 @@ a {
 .contact-channels {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
 }
 
-.channel-tile {
-    padding: 16px;
-    border-radius: 13px;
+.platform-btn {
+    position: relative;
+    padding: 15px 18px;
+    border-radius: 14px;
     background: var(--bg-alt);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     text-decoration: none;
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    align-items: center;
+    gap: 14px;
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.channel-tile:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent-primary);
+.platform-btn:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
 }
 
-.channel-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
+.platform-btn:hover {
+    transform: translateY(-3px);
+    background: var(--surface-elevated);
+    box-shadow: var(--shadow-sm);
+}
+
+.platform-btn:active {
+    transform: translateY(-1px) scale(0.985);
+}
+
+.platform-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.platform-btn:hover .platform-icon {
+    transform: scale(1.06);
+}
+
+.platform-name {
+    flex: 1;
+}
+
+.platform-arrow {
+    font-size: 1rem;
+    color: var(--text-muted);
+    transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.platform-btn:hover .platform-arrow {
+    transform: translate(3px, -3px);
     color: var(--accent-primary);
 }
 
-.channel-value {
-    font-size: 0.87rem;
-    font-weight: 600;
+.platform-gmail:hover {
+    border-color: rgba(234, 67, 53, 0.45);
+}
+
+.platform-gmail:hover .platform-icon {
+    border-color: rgba(234, 67, 53, 0.35);
+    background: rgba(234, 67, 53, 0.08);
+}
+
+.platform-github:hover {
+    border-color: var(--text-secondary);
+}
+
+.platform-github:hover .platform-icon {
+    border-color: var(--border-strong);
+}
+
+.platform-linkedin:hover {
+    border-color: rgba(10, 102, 194, 0.5);
+}
+
+.platform-linkedin:hover .platform-icon {
+    border-color: rgba(10, 102, 194, 0.38);
+    background: rgba(10, 102, 194, 0.09);
+}
+
+.platform-portfolio {
     color: var(--text-primary);
-    word-break: break-word;
+}
+
+.platform-portfolio .platform-icon {
+    color: var(--accent-primary);
+}
+
+.platform-portfolio:hover {
+    border-color: var(--accent-primary);
+}
+
+.platform-portfolio:hover .platform-icon {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
 }
 
 .site-footer {
