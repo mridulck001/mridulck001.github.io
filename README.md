@@ -164,12 +164,13 @@ Shipping **Flask**, **FastAPI**, and **Django** services with **MongoDB**, **MyS
 ## 🗺️ Engineering Journey
 
 ```
-Apr 2021 – Mar 2022  ── 12th Class (Non-Medical) @ GSSS Daroh (HPBOSE) · 92.8%
-Aug 2022 – Jun 2026  ── B.Tech in Computer Science & Engineering @ Govt. College Dharamshala (HPTU) · CGPA 7.34
-Oct 2025 – Jan 2026  ── Google Student Ambassador (Google Gemini Student Program)
-Feb 2026 – Aug 2026  ── AI/ML Intern (WBL Scheme) @ NIELIT Ropar
-Oct 2026 – Nov 2026  ── AI & IoT Intern (Mission RAFTAAR Initiative) @ NIELIT Ropar
 Dec 2026 – Present   ── IT Intern @ TBIF, IIT Ropar (Websites, Portals & Incubation Tech Ops)
+Oct 2026 – Nov 2026  ── AI & IoT Intern (Mission RAFTAAR Initiative) @ NIELIT Ropar
+Feb 2026 – Aug 2026  ── AI/ML Intern (WBL Scheme) @ NIELIT Ropar
+2026                 ── Campus Leader @ Hack Byte-Codex
+Oct 2025 – Jan 2026  ── Google Student Ambassador (Google Gemini Student Program)
+Aug 2022 – Jun 2026  ── B.Tech in Computer Science & Engineering @ Govt. College Dharamshala (HPTU) · CGPA 7.34
+Apr 2021 – Mar 2022  ── 12th Class (Non-Medical) @ GSSS Daroh (HPBOSE) · 92.8%
 ```
 
 ---
